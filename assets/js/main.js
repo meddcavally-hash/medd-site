@@ -13,18 +13,25 @@ document.addEventListener("DOMContentLoaded", function () {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add("is-visible");
+          io.unobserve(el);
+          // Une fois apparu, on retire les classes pour que les effets
+          // d'appui et de survol fonctionnent normalement
+          setTimeout(function () {
+            el.classList.remove("reveal", "is-visible");
+          }, 1600);
         }
       });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" });
     var count = 0;
     var prepare = function () {
       document.querySelectorAll(selector).forEach(function (el) {
-        if (el.classList.contains("reveal")) return;
+        if (el.hasAttribute("data-reveal")) return;
+        el.setAttribute("data-reveal", "");
         el.classList.add("reveal");
         // Léger décalage entre éléments voisins (max. 3 pas)
-        el.style.setProperty("--reveal-delay", ((count++ % 4) * 0.07) + "s");
+        el.style.setProperty("--reveal-delay", ((count++ % 4) * 0.15) + "s");
         io.observe(el);
       });
     };
