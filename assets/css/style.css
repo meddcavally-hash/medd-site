@@ -950,3 +950,93 @@ section { padding: 3rem 0; }
 .news-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .news-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .news-video-link { font-size: .85rem; margin-bottom: .75rem; }
+
+/* ---------- Mouvements doux (effets de présentation, aucun contenu ajouté) ---------- */
+
+/* Apparition douce au défilement : activée seulement si le script est chargé */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrée du bandeau d'accueil */
+@keyframes mvFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-content > * {
+  animation: mvFadeUp 0.7s ease both;
+}
+.hero-content > :nth-child(2) { animation-delay: 0.08s; }
+.hero-content > :nth-child(3) { animation-delay: 0.16s; }
+.hero-content > :nth-child(4) { animation-delay: 0.24s; }
+
+/* Léger flottement du filigrane (mains jointes) */
+@keyframes mvFloat {
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 10px)); }
+}
+.hero-watermark {
+  animation: mvFloat 9s ease-in-out infinite;
+}
+
+/* Effet d'appui sur les boutons et les tuiles */
+.btn:active,
+.card:active,
+.doc-card:active,
+.org-card:active {
+  transform: scale(0.97);
+}
+.btn-outline:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.card, .doc-card, .org-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.doc-card:hover,
+.org-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Menu mobile : ouverture en douceur + bouton qui se transforme en croix */
+@keyframes mvMenuIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.mobile-menu.is-open {
+  animation: mvMenuIn 0.25s ease both;
+}
+.mobile-menu.is-open a {
+  animation: mvFadeUp 0.35s ease both;
+}
+.mobile-menu.is-open a:nth-child(2) { animation-delay: 0.03s; }
+.mobile-menu.is-open a:nth-child(3) { animation-delay: 0.06s; }
+.mobile-menu.is-open a:nth-child(4) { animation-delay: 0.09s; }
+.mobile-menu.is-open a:nth-child(5) { animation-delay: 0.12s; }
+.mobile-menu.is-open a:nth-child(6) { animation-delay: 0.15s; }
+.mobile-menu.is-open a:nth-child(7) { animation-delay: 0.18s; }
+.mobile-menu.is-open a:nth-child(8) { animation-delay: 0.21s; }
+.mobile-menu.is-open a:nth-child(9) { animation-delay: 0.24s; }
+.menu-toggle[aria-expanded="true"] span { background: transparent; }
+.menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+.menu-toggle span::before,
+.menu-toggle span::after { transition: transform 0.2s ease, top 0.2s ease; }
+
+/* Liens des documents : soulignement qui apparaît en douceur */
+.doc-card a, .list-plain a {
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.2s ease;
+}
+
+@media print {
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* Menu mobile : texte du bouton « Espace Adhérent » lisible (blanc sur bleu) */
+.mobile-menu a.btn-primary { color: #fff; padding: 0.75rem 1.3em; }

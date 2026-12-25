@@ -3,6 +3,40 @@
 // Aucune dépendance externe, aucun appel réseau.
 
 document.addEventListener("DOMContentLoaded", function () {
+  // ---------- Apparition douce des blocs au défilement ----------
+  // Sans IntersectionObserver ou si l'utilisateur préfère moins d'animations,
+  // tout reste affiché normalement.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var selector = "main h2, main .card, main .doc-card, main .org-card, main .callout, " +
+      "main .argument-card, main .two-col > *, main .contact-item, main .news-card";
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    var count = 0;
+    var prepare = function () {
+      document.querySelectorAll(selector).forEach(function (el) {
+        if (el.classList.contains("reveal")) return;
+        el.classList.add("reveal");
+        // Léger décalage entre éléments voisins (max. 3 pas)
+        el.style.setProperty("--reveal-delay", ((count++ % 4) * 0.07) + "s");
+        io.observe(el);
+      });
+    };
+    document.documentElement.classList.add("js");
+    prepare();
+    // Les actualités sont ajoutées après le chargement de la page
+    var main = document.getElementById("main");
+    if (main && "MutationObserver" in window) {
+      new MutationObserver(prepare).observe(main, { childList: true, subtree: true });
+    }
+  }
+
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("mobile-menu");
 
